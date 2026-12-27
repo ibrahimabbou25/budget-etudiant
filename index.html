@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Budget Étudiant</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#f2f6fb;color:#17324d;font:16px system-ui,sans-serif}main{max-width:940px;margin:auto;padding:36px 20px}h1{margin:0;font-size:2.25rem}h2{font-size:1.18rem;margin:0 0 16px}p{line-height:1.5}.intro{color:#536b80}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.card{background:white;padding:22px;border:1px solid #dbe5ef;border-radius:14px;box-shadow:0 3px 18px #16324d0a}.summary{display:flex;flex-wrap:wrap;gap:15px;margin:18px 0}.summary>div{flex:1;min-width:160px;background:#fff;border-radius:12px;padding:16px;border:1px solid #dbe5ef}.summary strong{display:block;font-size:1.4rem;margin-top:5px}label{display:block;margin:12px 0 5px}input{width:100%;padding:10px;border:1px solid #aabecf;border-radius:7px;font:inherit}button{border:0;border-radius:7px;background:#175eb3;color:white;font:inherit;padding:10px 16px;margin-top:14px;cursor:pointer}button:hover{background:#104a90}.delete{background:#a02d39;margin:0}.message{min-height:1.5em;color:#9b2530}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 5px;border-bottom:1px solid #e1e9ef;overflow-wrap:anywhere}.table-wrap{overflow-x:auto}.muted{font-size:.9rem;color:#536b80}.alert{color:#a02d39}
+  </style>
+</head>
+<body><main>
+  <h1>Budget Étudiant</h1><p class="intro">Définissez votre budget, enregistrez vos dépenses et consultez le montant restant en dirhams.</p>
+  <div class="summary" aria-live="polite"><div>Budget<strong id="budget-total">0,00 DH</strong></div><div>Dépenses<strong id="depenses-total">0,00 DH</strong></div><div>Reste<strong id="reste">0,00 DH</strong></div></div>
+  <p id="alerte" class="alert" role="status"></p>
+  <div class="grid"><section class="card"><h2>Définir le budget</h2><form id="budget-form"><label for="budget">Montant en DH</label><input id="budget" inputmode="decimal" placeholder="Ex. 1000,00" required><button>Enregistrer le budget</button></form></section>
+  <section class="card"><h2>Ajouter une dépense</h2><form id="depense-form"><label for="categorie">Catégorie</label><input id="categorie" maxlength="100" required><label for="description">Description</label><input id="description" maxlength="200" required><label for="montant">Montant en DH</label><input id="montant" inputmode="decimal" placeholder="Ex. 35,50" required><button>Ajouter</button></form></section></div>
+  <p id="message" class="message" role="alert"></p><section class="card"><h2>Mes dépenses</h2><div class="table-wrap"><table><thead><tr><th>Catégorie</th><th>Description</th><th>Montant</th><th>Action</th></tr></thead><tbody id="liste"></tbody></table></div><p id="vide" class="muted">Aucune dépense enregistrée.</p></section>
+  <p class="muted">Les données sont enregistrées dans ce navigateur sur cet appareil. Elles ne sont pas synchronisées entre appareils.</p>
+</main><script src="app.js"></script></body></html>
